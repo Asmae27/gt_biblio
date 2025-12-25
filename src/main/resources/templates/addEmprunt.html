@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Emprunt</title>
+</head>
+<body>
+<h2>Add Emprunt</h2>
+
+<form th:action="@{/Emprunts/save}" th:object="${emprunt}" method="post">
+
+    <label for="utilisateur">Utilisateur :</label>
+    <select id="utilisateur" th:field="*{utilisateur.id}">
+        <option value="" disabled selected>-- Choisir un utilisateur --</option>
+        <option th:each="u : ${utilisateurs}"
+                th:value="${u.id}"
+                th:text="${u.nom}">
+        </option>
+    </select>
+    <br><br>
+
+
+    <label for="dateEmprunt">Date d'emprunt :</label>
+    <input type="date" id="dateEmprunt" th:field="*{dateEmplrunt}" required>
+    <br><br>
+
+    <label for="dateRetour">Date de retour prévu :</label>
+    <input type="date" id="dateRetour" th:field="*{dateRetourPrevu}" required>
+    <br><br>
+
+    <button type="submit">Enregistrer</button>
+</form>
+
+</body>
+</html>
+

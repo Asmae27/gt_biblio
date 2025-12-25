@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Emprunts</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        /* Style spécial pour les livres perdus */
+        .lost {
+            background-color: #f8d7da;
+            color: #721c24;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h2>Liste des Emprunts</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID Emprunt</th>
+        <th>Utilisateur</th>
+        <th>Livre</th>
+        <th>Date Emprunt</th>
+        <th>Date Retour Prévu</th>
+        <th>Date Retour Effectif</th>
+        <th>État du Livre</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="e : ${emprunts}">
+        <td th:text="${e.id}">1</td>
+        <td th:text="${e.utilisateur.nom + ' ' + e.utilisateur.prenom}">Alice Dupont</td>
+        <td th:text="${e.livre.titre}">Titre Livre</td>
+        <td th:text="${e.dateEmprunt}">2025-12-25</td>
+        <td th:text="${e.dateRetourPrevu}">2026-01-05</td>
+        <td th:text="${e.dateRetourEffectif}">2026-01-03</td>
+        <!-- Appliquer un style conditionnel si le livre est perdu -->
+        <td th:text="${e.livre.statut}" th:classappend="${e.livre.statut == 'perdu'} ? 'lost' : ''">Disponible</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
